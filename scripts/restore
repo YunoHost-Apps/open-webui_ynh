@@ -33,6 +33,9 @@ ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
 
 ynh_restore "/etc/systemd/system/$app.service"
 
+# The unit opens its log file before starting Open WebUI.
+ynh_restore "/var/log/$app/"
+
 systemctl enable "$app.service" --quiet
 
 ynh_systemctl --service="$app" --action="start" --wait_until="No requirements found in frontmatter" --timeout=600
@@ -44,12 +47,6 @@ ynh_restore "/etc/logrotate.d/$app"
 #ynh_restore "/etc/fail2ban/jail.d/$app.conf"
 #ynh_restore "/etc/fail2ban/filter.d/$app.conf"
 #ynh_systemctl --action=restart --service=fail2ban
-
-#=================================================
-# RESTORE VARIOUS FILES
-#=================================================
-
-ynh_restore "/var/log/$app/"
 
 #=================================================
 # RELOAD NGINX AND PHP-FPM OR THE APP SERVICE
